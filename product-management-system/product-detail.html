@@ -1,17 +1,228 @@
-<!doctype html>
+﻿<!DOCTYPE html>
 <html lang="en">
 
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Product Detail</title>
-    <link href="css/products.css" rel="stylesheet">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="css/products.css" />
+    <link rel="stylesheet" href="css/product-detail.css" />
 </head>
 
-<body>
-    <h1>Product Detail</h1>
-    <div id="product-detail"></div>
+<body class="products-page product-detail-page">
+    <div class="container-fluid p-0">
+        <div class="row g-0 min-vh-100">
+            <aside class="col-lg-3 col-xl-2 sidebar-bg text-white p-3 p-xl-4">
+                <div class="d-flex align-items-center gap-2 mb-4">
+                    <div class="brand-icon">🛒</div>
+                    <div>
+                        <h1 class="brand-title mb-0">PRODUCT ADMIN</h1>
+                    </div>
+                </div>
+
+                <nav class="nav flex-column gap-2">
+                    <a class="nav-link sidebar-link" href="dashboard.html">
+                        <span class="me-2">📊</span>Dashboard
+                    </a>
+                    <a class="nav-link sidebar-link active" href="products.html">
+                        <span class="me-2">📦</span>Products
+                    </a>
+                    <a class="nav-link sidebar-link" href="categories.html">
+                        <span class="me-2">📂</span>Categories
+                    </a>
+                    <a class="nav-link sidebar-link" href="profile.html">
+                        <span class="me-2">👤</span>Profile
+                    </a>
+                    <button type="button" class="nav-link sidebar-link sidebar-logout-btn text-start"
+                        id="sidebarLogoutButton">
+                        <span class="me-2">🚪</span>Logout
+                    </button>
+                </nav>
+            </aside>
+
+            <main class="col-lg-9 col-xl-10 main-panel">
+                <nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom px-3 px-lg-4 py-3">
+                    <div class="container-fluid px-0">
+                        <div class="d-flex align-items-center gap-2 fw-bold text-dark">
+                            <span class="fs-4">🛒</span>
+                            <span>PRODUCT ADMIN</span>
+                        </div>
+
+                        <div class="ms-auto d-flex align-items-center gap-3">
+                            <div class="dropdown">
+                                <button class="btn btn-light dropdown-toggle d-flex align-items-center gap-2 shadow-sm"
+                                    type="button" data-bs-toggle="dropdown" aria-expanded="false"
+                                    id="userDropdownButton">
+                                    <span class="user-avatar" id="userAvatar">U</span>
+                                    <span id="userNameDisplay">User</span>
+                                </button>
+                                <ul class="dropdown-menu dropdown-menu-end">
+                                    <li><a class="dropdown-item" href="profile.html">Profile</a></li>
+                                    <li><button class="dropdown-item text-danger" type="button"
+                                            id="topbarLogoutButton">Logout</button></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </nav>
+
+                <div class="content-panel p-3 p-lg-4">
+                    <div class="page-header-card p-3 p-md-4 mb-4">
+                        <button type="button" id="backButton" class="btn btn-link text-decoration-none px-0 mb-3">
+                            ← Back to Products
+                        </button>
+
+                        <nav aria-label="breadcrumb">
+                            <ol class="breadcrumb mb-3">
+                                <li class="breadcrumb-item"><a href="dashboard.html">Dashboard</a></li>
+                                <li class="breadcrumb-item"><a href="products.html">Products</a></li>
+                                <li class="breadcrumb-item active" aria-current="page" id="breadcrumbProductName">
+                                    Product Detail</li>
+                            </ol>
+                        </nav>
+
+                        <h1 class="h2 fw-bold mb-1">Product Detail</h1>
+                        <p class="text-muted mb-0">View complete information about this product</p>
+                    </div>
+
+                    <div id="productLoadingState" class="detail-state-card">
+                        <div class="spinner-border text-primary" role="status" aria-hidden="true"></div>
+                        <p class="mt-3 mb-0 text-muted">Loading product...</p>
+                    </div>
+
+                    <div id="productErrorState" class="detail-state-card d-none">
+                        <div class="fs-1 mb-2">⚠️</div>
+                        <h2 class="h4 mb-2">Failed to load product</h2>
+                        <p id="productErrorMessage" class="text-muted mb-3">Something went wrong while loading the
+                            product.</p>
+                        <button type="button" id="tryAgainButton" class="btn btn-primary">Try Again</button>
+                    </div>
+
+                    <div id="productNotFoundState" class="detail-state-card d-none">
+                        <div class="fs-1 mb-2">📦</div>
+                        <h2 class="h4 mb-2">Product Not Found</h2>
+                        <p class="text-muted mb-3">This product may have been deleted or does not exist.</p>
+                        <button type="button" class="btn btn-primary back-to-products-btn">Back to Products</button>
+                    </div>
+
+                    <section id="productContainer" class="d-none">
+                        <div class="row g-4 mb-4">
+                            <div class="col-12 col-lg-6">
+                                <div class="card detail-card fade-in h-100">
+                                    <div class="card-body p-3 p-md-4">
+                                        <img id="productImage" class="img-fluid rounded shadow-sm product-detail-image"
+                                            src="assets/images/default-product.jpg" alt="Product image" />
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-12 col-lg-6">
+                                <div class="card detail-card fade-in h-100">
+                                    <div class="card-body p-3 p-md-4">
+                                        <div class="d-flex align-items-center flex-wrap gap-2 mb-3">
+                                            <span id="productCategory" class="badge bg-primary">Category</span>
+                                            <span id="productId" class="badge text-bg-light">#0</span>
+                                        </div>
+
+                                        <h2 id="productTitle" class="detail-title mb-3">Product Title</h2>
+                                        <div id="productRating" class="product-rating mb-3">⭐ 0</div>
+                                        <div id="productPrice" class="detail-price mb-3">$0.00</div>
+                                        <p id="productDescription" class="detail-description mb-4">Product description
+                                        </p>
+
+                                        <div class="d-flex flex-wrap gap-2">
+                                            <button type="button" id="editProductButton" class="btn btn-primary">✏️ Edit
+                                                Product</button>
+                                            <button type="button" id="deleteProductButton"
+                                                class="btn btn-outline-danger">🗑️ Delete Product</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row g-4">
+                            <div class="col-12 col-xl-6">
+                                <div class="card info-card fade-in h-100">
+                                    <div class="card-header bg-white fw-bold">Product Information</div>
+                                    <div class="card-body">
+                                        <dl class="detail-meta-list mb-0">
+                                            <div class="detail-meta-row">
+                                                <dt>Product ID</dt>
+                                                <dd id="infoProductId">#0</dd>
+                                            </div>
+                                            <div class="detail-meta-row">
+                                                <dt>Category</dt>
+                                                <dd id="infoProductCategory">Category</dd>
+                                            </div>
+                                            <div class="detail-meta-row">
+                                                <dt>Price</dt>
+                                                <dd id="infoProductPrice">$0.00</dd>
+                                            </div>
+                                            <div class="detail-meta-row">
+                                                <dt>Rating</dt>
+                                                <dd id="infoProductRating">⭐ 0</dd>
+                                            </div>
+                                            <div class="detail-meta-row">
+                                                <dt>Created</dt>
+                                                <dd id="infoProductCreated">—</dd>
+                                            </div>
+                                        </dl>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-12 col-xl-6">
+                                <div class="card info-card fade-in h-100">
+                                    <div class="card-header bg-white fw-bold">Description</div>
+                                    <div class="card-body">
+                                        <p id="descriptionCardText" class="detail-description mb-0">Product description
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="d-flex justify-content-end flex-wrap gap-2 mt-4">
+                            <button type="button" class="btn btn-outline-secondary back-to-products-btn">← Back</button>
+                            <button type="button" id="bottomEditProductButton" class="btn btn-primary">✏️ Edit</button>
+                            <button type="button" id="bottomDeleteProductButton" class="btn btn-outline-danger">🗑️
+                                Delete</button>
+                        </div>
+                    </section>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/session.js"></script>
     <script src="js/product-detail.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const user = Auth.getUser() || { name: 'User', email: 'user@example.com' };
+            const name = user.name || user.full_name || user.first_name || user.email || 'User';
+
+            const avatar = document.getElementById('userAvatar');
+            const userNameDisplay = document.getElementById('userNameDisplay');
+            if (avatar) avatar.textContent = name.charAt(0).toUpperCase();
+            if (userNameDisplay) userNameDisplay.textContent = name;
+
+            document.getElementById('sidebarLogoutButton')?.addEventListener('click', () => Auth.logout());
+            document.getElementById('topbarLogoutButton')?.addEventListener('click', () => Auth.logout());
+
+            ProductDetailPage.initializeProductDetail();
+        });
+    </script>
 </body>
 
 </html>

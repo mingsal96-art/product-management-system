@@ -1,17 +1,116 @@
-<!doctype html>
+﻿<!DOCTYPE html>
 <html lang="en">
 
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Dashboard - Product Management</title>
-    <link href="css/dashboard.css" rel="stylesheet">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Product Admin | Dashboard</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="css/dashboard.css" />
 </head>
 
-<body>
-    <h1>Dashboard</h1>
-    <div id="dashboard-root"></div>
-    <script src="js/dashboard.js"></script>
+<body class="dashboard-page">
+  <div class="container-fluid p-0">
+    <div class="row g-0 min-vh-100">
+      <aside class="col-lg-3 col-xl-2 sidebar-bg text-white p-3 p-xl-4">
+        <div class="d-flex align-items-center gap-2 mb-4">
+          <div class="brand-icon">🛒</div>
+          <div>
+            <h1 class="brand-title mb-0">PRODUCT ADMIN</h1>
+          </div>
+        </div>
+
+        <nav class="nav flex-column gap-2">
+          <a class="nav-link sidebar-link active" href="dashboard.html">
+            <span class="me-2">📊</span>Dashboard
+          </a>
+          <a class="nav-link sidebar-link" href="products.html">
+            <span class="me-2">📦</span>Products
+          </a>
+
+          <div class="accordion accordion-flush sidebar-accordion" id="categoryAccordion">
+            <div class="accordion-item bg-transparent border-0">
+              <h2 class="accordion-header">
+                <button class="accordion-button collapsed sidebar-link-button px-0" type="button"
+                  data-bs-toggle="collapse" data-bs-target="#categoryMenu" aria-expanded="false"
+                  aria-controls="categoryMenu">
+                  <span><span class="me-2">📂</span>Categories</span>
+                </button>
+              </h2>
+              <div id="categoryMenu" class="accordion-collapse collapse" data-bs-parent="#categoryAccordion">
+                <div class="accordion-body px-0 py-2">
+                  <a class="nav-link sidebar-sub-link" href="categories.html">All Categories</a>
+                  <a class="nav-link sidebar-sub-link" href="category-form.html">Add Category</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <a class="nav-link sidebar-link" href="profile.html">
+            <span class="me-2">👤</span>Profile
+          </a>
+          <a class="nav-link sidebar-link" href="settings.html">
+            <span class="me-2">⚙️</span>Settings
+          </a>
+          <button type="button" class="nav-link sidebar-link sidebar-logout-btn text-start" id="sidebarLogoutButton">
+            <span class="me-2">🚪</span>Logout
+          </button>
+        </nav>
+      </aside>
+
+      <main class="col-lg-9 col-xl-10 main-panel">
+        <nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom px-3 px-lg-4 py-3">
+          <div class="container-fluid px-0">
+            <div class="d-flex align-items-center gap-2 fw-bold text-dark">
+              <span class="fs-4">🛒</span>
+              <span>PRODUCT ADMIN</span>
+            </div>
+
+            <div class="ms-auto d-flex align-items-center gap-3">
+              <button type="button" class="btn btn-link text-dark p-0 fs-4" aria-label="Notifications">
+                🔔
+              </button>
+
+              <div class="dropdown">
+                <button class="btn btn-light dropdown-toggle d-flex align-items-center gap-2 shadow-sm" type="button"
+                  data-bs-toggle="dropdown" aria-expanded="false" id="userDropdownButton">
+                  <span class="user-avatar" id="userAvatar">U</span>
+                  <span id="userNameDisplay">User</span>
+                </button>
+                <ul class="dropdown-menu dropdown-menu-end">
+                  <li><a class="dropdown-item" href="profile.html">Profile</a></li>
+                  <li><button class="dropdown-item text-danger" type="button" id="topbarLogoutButton">Logout</button>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </nav>
+
+        <div class="dashboard-content p-3 p-lg-4">
+          <div id="dashboardRoot"></div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/auth.js"></script>
+    <script src="js/session.js"></script>
+  <script src="js/pagination.js"></script>
+  <script src="js/dashboard.js"></script>
+  <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            Session.init();
+            Dashboard.initializeDashboard();
+        });
+    </script>
 </body>
 
 </html>

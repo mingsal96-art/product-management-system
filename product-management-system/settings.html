@@ -1,0 +1,568 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Product Admin | Settings</title>
+  <meta name="description" content="Manage your Product Admin account, display preferences, notifications, security, and API configuration." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="css/settings.css" />
+</head>
+
+<body class="settings-page">
+  <div class="container-fluid p-0">
+    <div class="row g-0 min-vh-100">
+
+      <!-- ═══════════════════════════════════════════════════
+           SIDEBAR
+      ═══════════════════════════════════════════════════ -->
+      <aside class="col-lg-3 col-xl-2 sidebar-bg text-white p-3 p-xl-4">
+        <div class="d-flex align-items-center gap-2 mb-4">
+          <div class="brand-icon">🛒</div>
+          <div>
+            <h1 class="brand-title mb-0">PRODUCT ADMIN</h1>
+          </div>
+        </div>
+
+        <nav class="nav flex-column gap-2">
+          <a class="nav-link sidebar-link" href="dashboard.html">
+            <span class="me-2">📊</span>Dashboard
+          </a>
+          <a class="nav-link sidebar-link" href="products.html">
+            <span class="me-2">📦</span>Products
+          </a>
+
+          <div class="accordion accordion-flush sidebar-accordion" id="categoryAccordion">
+            <div class="accordion-item bg-transparent border-0">
+              <h2 class="accordion-header">
+                <button class="accordion-button collapsed sidebar-link-button px-0" type="button"
+                  data-bs-toggle="collapse" data-bs-target="#categoryMenu" aria-expanded="false"
+                  aria-controls="categoryMenu">
+                  <span><span class="me-2">📂</span>Categories</span>
+                </button>
+              </h2>
+              <div id="categoryMenu" class="accordion-collapse collapse" data-bs-parent="#categoryAccordion">
+                <div class="accordion-body px-0 py-2">
+                  <a class="nav-link sidebar-sub-link" href="categories.html">All Categories</a>
+                  <a class="nav-link sidebar-sub-link" href="category-form.html">Add Category</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <a class="nav-link sidebar-link" href="profile.html">
+            <span class="me-2">👤</span>Profile
+          </a>
+          <a class="nav-link sidebar-link active" href="settings.html" aria-current="page">
+            <span class="me-2">⚙️</span>Settings
+          </a>
+          <button type="button" class="nav-link sidebar-link sidebar-logout-btn text-start" id="sidebarLogoutButton">
+            <span class="me-2">🚪</span>Logout
+          </button>
+        </nav>
+      </aside>
+
+      <!-- ═══════════════════════════════════════════════════
+           MAIN PANEL
+      ═══════════════════════════════════════════════════ -->
+      <main class="col-lg-9 col-xl-10 main-panel">
+
+        <!-- Top-bar -->
+        <nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom px-3 px-lg-4 py-3">
+          <div class="container-fluid px-0">
+            <div class="d-flex align-items-center gap-2 fw-bold text-dark">
+              <span class="fs-4">🛒</span>
+              <span>PRODUCT ADMIN</span>
+            </div>
+            <div class="ms-auto d-flex align-items-center gap-3">
+              <button type="button" class="btn btn-link text-dark p-0 fs-4" aria-label="Notifications">🔔</button>
+              <div class="dropdown">
+                <button class="btn btn-light dropdown-toggle d-flex align-items-center gap-2 shadow-sm" type="button"
+                  data-bs-toggle="dropdown" aria-expanded="false" id="userDropdownButton">
+                  <span class="user-avatar" id="userAvatar">U</span>
+                  <span id="userNameDisplay">User</span>
+                </button>
+                <ul class="dropdown-menu dropdown-menu-end">
+                  <li><a class="dropdown-item" href="profile.html">Profile</a></li>
+                  <li><a class="dropdown-item" href="settings.html">Settings</a></li>
+                  <li>
+                    <button class="dropdown-item text-danger" type="button" id="topbarLogoutButton">Logout</button>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </nav>
+
+        <!-- ── Settings Content ── -->
+        <div class="p-3 p-lg-4" id="settingsRoot">
+
+          <!-- Page Header -->
+          <div class="settings-header mb-4">
+            <div class="d-flex align-items-center gap-3">
+              <div class="settings-header__icon">⚙️</div>
+              <div>
+                <h2 class="settings-header__title">Settings</h2>
+                <p class="settings-header__sub">Manage your account, preferences, and security</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- ── Tab Navigation ── -->
+          <div class="settings-tabs-nav" role="tablist" aria-label="Settings sections">
+            <button class="settings-tab-btn is-active" data-tab="account" id="tab-account"
+              role="tab" aria-selected="true" aria-controls="section-account">
+              <span class="tab-icon">👤</span> Account
+            </button>
+            <button class="settings-tab-btn" data-tab="display" id="tab-display"
+              role="tab" aria-selected="false" aria-controls="section-display">
+              <span class="tab-icon">🎨</span> Display
+            </button>
+            <button class="settings-tab-btn" data-tab="notifications" id="tab-notifications"
+              role="tab" aria-selected="false" aria-controls="section-notifications">
+              <span class="tab-icon">🔔</span> Notifications
+            </button>
+            <button class="settings-tab-btn" data-tab="security" id="tab-security"
+              role="tab" aria-selected="false" aria-controls="section-security">
+              <span class="tab-icon">🔐</span> Security
+            </button>
+            <button class="settings-tab-btn" data-tab="api" id="tab-api"
+              role="tab" aria-selected="false" aria-controls="section-api">
+              <span class="tab-icon">🔌</span> API
+            </button>
+          </div>
+
+          <!-- ════════════════════════════════════════════
+               SECTION: ACCOUNT
+          ════════════════════════════════════════════ -->
+          <section id="section-account" class="settings-section is-visible"
+            role="tabpanel" aria-labelledby="tab-account">
+            <div class="settings-card">
+              <div class="settings-card__title">
+                <div class="card-icon">👤</div>
+                Account Information
+              </div>
+
+              <div class="row g-3">
+                <div class="col-12 col-md-6">
+                  <label class="settings-label" for="acc-name">Full Name</label>
+                  <input type="text" id="acc-name" class="settings-input"
+                    placeholder="Enter your full name" autocomplete="name" />
+                </div>
+
+                <div class="col-12 col-md-6">
+                  <label class="settings-label" for="acc-email">Email Address</label>
+                  <input type="email" id="acc-email" class="settings-input"
+                    placeholder="you@example.com" autocomplete="email" />
+                </div>
+
+                <div class="col-12 col-md-6">
+                  <label class="settings-label" for="acc-phone">Phone Number</label>
+                  <input type="tel" id="acc-phone" class="settings-input"
+                    placeholder="+1 (555) 000-0000" autocomplete="tel" />
+                </div>
+
+                <div class="col-12 col-md-6">
+                  <label class="settings-label" for="acc-language">Language</label>
+                  <select id="acc-language" class="settings-input settings-select">
+                    <option value="en">🇺🇸 English</option>
+                    <option value="km">🇰🇭 Khmer</option>
+                    <option value="fr">🇫🇷 French</option>
+                    <option value="de">🇩🇪 German</option>
+                    <option value="ja">🇯🇵 Japanese</option>
+                    <option value="zh">🇨🇳 Chinese</option>
+                    <option value="ko">🇰🇷 Korean</option>
+                  </select>
+                </div>
+
+                <div class="col-12">
+                  <label class="settings-label" for="acc-timezone">Timezone</label>
+                  <select id="acc-timezone" class="settings-input settings-select">
+                    <option value="UTC">UTC +0:00 — UTC</option>
+                    <option value="America/New_York">UTC -5:00 — Eastern Time</option>
+                    <option value="America/Chicago">UTC -6:00 — Central Time</option>
+                    <option value="America/Denver">UTC -7:00 — Mountain Time</option>
+                    <option value="America/Los_Angeles">UTC -8:00 — Pacific Time</option>
+                    <option value="Europe/London">UTC +0:00 — London</option>
+                    <option value="Europe/Paris">UTC +1:00 — Paris</option>
+                    <option value="Europe/Berlin">UTC +1:00 — Berlin</option>
+                    <option value="Asia/Dubai">UTC +4:00 — Dubai</option>
+                    <option value="Asia/Kolkata">UTC +5:30 — Kolkata</option>
+                    <option value="Asia/Bangkok">UTC +7:00 — Bangkok / Phnom Penh</option>
+                    <option value="Asia/Shanghai">UTC +8:00 — Shanghai</option>
+                    <option value="Asia/Tokyo">UTC +9:00 — Tokyo</option>
+                    <option value="Australia/Sydney">UTC +10:00 — Sydney</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="mt-3 p-3 rounded-3" style="background:#f8fafc; border:1px solid #e2e8f0;">
+                <p class="mb-0" style="font-size:.82rem; color:#64748b;">
+                  <span style="font-size:1rem;">ℹ️</span>
+                  Account details are stored locally in your browser. Changes apply immediately after saving.
+                  Contact your administrator to update server-side profile data.
+                </p>
+              </div>
+            </div>
+          </section>
+
+          <!-- ════════════════════════════════════════════
+               SECTION: DISPLAY
+          ════════════════════════════════════════════ -->
+          <section id="section-display" class="settings-section"
+            role="tabpanel" aria-labelledby="tab-display" aria-hidden="true">
+            <div class="settings-card">
+              <div class="settings-card__title">
+                <div class="card-icon">🎨</div>
+                Display Preferences
+              </div>
+
+              <div class="row g-3">
+                <div class="col-12 col-md-6">
+                  <label class="settings-label" for="disp-theme">Theme</label>
+                  <select id="disp-theme" class="settings-input settings-select">
+                    <option value="light">☀️ Light</option>
+                    <option value="dark">🌙 Dark</option>
+                    <option value="system">💻 System Default</option>
+                  </select>
+                </div>
+
+                <div class="col-12 col-md-6">
+                  <label class="settings-label" for="disp-sidebar">Sidebar Behaviour</label>
+                  <select id="disp-sidebar" class="settings-input settings-select">
+                    <option value="expanded">Expanded</option>
+                    <option value="collapsed">Collapsed</option>
+                    <option value="auto">Auto (responsive)</option>
+                  </select>
+                </div>
+
+                <div class="col-12 col-md-6">
+                  <label class="settings-label" for="disp-defaultView">Default Product View</label>
+                  <select id="disp-defaultView" class="settings-input settings-select">
+                    <option value="grid">⊞ Grid</option>
+                    <option value="list">☰ List / Table</option>
+                  </select>
+                </div>
+
+                <div class="col-12 col-md-6">
+                  <label class="settings-label" for="disp-itemsPerPage">Items Per Page</label>
+                  <select id="disp-itemsPerPage" class="settings-input settings-select">
+                    <option value="10">10</option>
+                    <option value="20">20</option>
+                    <option value="50">50</option>
+                    <option value="100">100</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="mt-3 p-3 rounded-3" style="background:#f8fafc; border:1px solid #e2e8f0;">
+                <p class="mb-0" style="font-size:.82rem; color:#64748b;">
+                  <span style="font-size:1rem;">ℹ️</span>
+                  Display preferences are stored locally and applied automatically on next page load.
+                </p>
+              </div>
+            </div>
+          </section>
+
+          <!-- ════════════════════════════════════════════
+               SECTION: NOTIFICATIONS
+          ════════════════════════════════════════════ -->
+          <section id="section-notifications" class="settings-section"
+            role="tabpanel" aria-labelledby="tab-notifications" aria-hidden="true">
+            <div class="settings-card">
+              <div class="settings-card__title">
+                <div class="card-icon">🔔</div>
+                Notification Preferences
+              </div>
+
+              <div class="settings-toggle-row">
+                <div class="toggle-info">
+                  <div class="toggle-title">Email Notifications</div>
+                  <div class="toggle-desc">Receive important updates via email</div>
+                </div>
+                <label class="toggle-switch" aria-label="Toggle email notifications">
+                  <input type="checkbox" id="notif-email" />
+                  <span class="toggle-slider"></span>
+                </label>
+              </div>
+
+              <div class="settings-toggle-row">
+                <div class="toggle-info">
+                  <div class="toggle-title">System Alerts</div>
+                  <div class="toggle-desc">In-app toasts for errors and system events</div>
+                </div>
+                <label class="toggle-switch" aria-label="Toggle system alerts">
+                  <input type="checkbox" id="notif-system" />
+                  <span class="toggle-slider"></span>
+                </label>
+              </div>
+
+              <div class="settings-toggle-row">
+                <div class="toggle-info">
+                  <div class="toggle-title">Product Alerts</div>
+                  <div class="toggle-desc">Notify when products are added, edited, or deleted</div>
+                </div>
+                <label class="toggle-switch" aria-label="Toggle product alerts">
+                  <input type="checkbox" id="notif-products" />
+                  <span class="toggle-slider"></span>
+                </label>
+              </div>
+
+              <div class="settings-toggle-row">
+                <div class="toggle-info">
+                  <div class="toggle-title">Category Alerts</div>
+                  <div class="toggle-desc">Notify when categories are created or removed</div>
+                </div>
+                <label class="toggle-switch" aria-label="Toggle category alerts">
+                  <input type="checkbox" id="notif-category" />
+                  <span class="toggle-slider"></span>
+                </label>
+              </div>
+            </div>
+          </section>
+
+          <!-- ════════════════════════════════════════════
+               SECTION: SECURITY
+          ════════════════════════════════════════════ -->
+          <section id="section-security" class="settings-section"
+            role="tabpanel" aria-labelledby="tab-security" aria-hidden="true">
+            <div class="settings-card">
+              <div class="settings-card__title">
+                <div class="card-icon">🔐</div>
+                Security &amp; Session
+              </div>
+
+              <div class="security-row">
+                <div>
+                  <div class="security-row__label">Login Status</div>
+                  <div class="security-row__value mt-1" id="sec-login-status">—</div>
+                </div>
+              </div>
+
+              <div class="security-row">
+                <div>
+                  <div class="security-row__label">Last Login</div>
+                  <div class="security-row__value mt-1" id="sec-last-login">—</div>
+                </div>
+              </div>
+
+              <div class="security-row">
+                <div>
+                  <div class="security-row__label">Auth Token</div>
+                  <div class="security-row__value mt-1" id="sec-token-status">—</div>
+                </div>
+              </div>
+
+              <div class="mt-4 pt-3" style="border-top:1px solid #f1f5f9;">
+                <div class="d-flex align-items-center justify-content-between flex-wrap gap-3">
+                  <div>
+                    <div class="fw-600" style="font-size:.9rem; font-weight:600; color:#0f172a;">Change Password</div>
+                    <div style="font-size:.82rem; color:#94a3b8;">Update your login credentials</div>
+                  </div>
+                  <button type="button" class="btn btn-outline-primary btn-sm rounded-3 px-4"
+                    id="open-pw-modal-btn" style="font-weight:600;">
+                    🔑 Change Password
+                  </button>
+                </div>
+              </div>
+
+              <div class="mt-3 p-3 rounded-3" style="background:#fef9c3; border:1px solid #fde68a;">
+                <p class="mb-0" style="font-size:.82rem; color:#854d0e;">
+                  <strong>⚠️ Security Note:</strong>
+                  Your session token is stored in localStorage. It will be cleared automatically when you log out.
+                  Never share your credentials with anyone.
+                </p>
+              </div>
+            </div>
+          </section>
+
+          <!-- ════════════════════════════════════════════
+               SECTION: API
+          ════════════════════════════════════════════ -->
+          <section id="section-api" class="settings-section"
+            role="tabpanel" aria-labelledby="tab-api" aria-hidden="true">
+            <div class="settings-card">
+              <div class="settings-card__title">
+                <div class="card-icon">🔌</div>
+                API Configuration
+              </div>
+
+              <div class="api-info-row">
+                <div class="api-info-key">Connection Status</div>
+                <div class="api-info-value d-flex align-items-center">
+                  <span class="api-status-dot checking" id="api-status-dot"></span>
+                  <span id="api-connection-status">Checking…</span>
+                </div>
+              </div>
+
+              <div class="api-info-row">
+                <div class="api-info-key">Latency</div>
+                <div class="api-info-value" id="api-latency">—</div>
+              </div>
+
+              <div class="api-info-row">
+                <div class="api-info-key">Base URL</div>
+                <div class="api-info-value" id="api-base-url">—</div>
+              </div>
+
+              <div class="api-info-row">
+                <div class="api-info-key">Authentication</div>
+                <div class="api-info-value" id="api-auth-status">—</div>
+              </div>
+
+              <div class="mt-4">
+                <button type="button" id="api-recheck-btn"
+                  class="btn btn-outline-secondary btn-sm rounded-3 px-4" style="font-weight:600;">
+                  🔄 Re-check Connection
+                </button>
+              </div>
+
+              <div class="mt-3 p-3 rounded-3" style="background:#f8fafc; border:1px solid #e2e8f0;">
+                <p class="mb-0" style="font-size:.82rem; color:#64748b;">
+                  <span style="font-size:1rem;">ℹ️</span>
+                  API settings are read-only — they are defined in <code>js/config.js</code>.
+                  Contact your administrator to change the backend endpoint.
+                </p>
+              </div>
+            </div>
+          </section>
+
+          <!-- ── Save / Reset Bar ── -->
+          <div class="settings-actions">
+            <button type="button" class="btn-settings-reset" id="settings-reset-btn">
+              <span>↩</span> Reset to Defaults
+            </button>
+            <button type="button" class="btn-settings-save" id="settings-save-btn">
+              <span>💾</span> Save Settings
+            </button>
+          </div>
+
+        </div><!-- /settingsRoot -->
+      </main>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════
+       MODAL: Change Password
+  ═══════════════════════════════════════════════════════ -->
+  <div class="modal fade" id="changePasswordModal" tabindex="-1"
+    aria-labelledby="changePasswordModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content rounded-4 border-0 shadow-lg">
+        <div class="modal-header border-0 pb-0 px-4 pt-4">
+          <h5 class="modal-title fw-bold" id="changePasswordModalLabel">🔑 Change Password</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body px-4 py-3">
+          <!-- Error banner -->
+          <div id="pw-modal-error" class="alert alert-danger py-2 d-none" role="alert"
+            style="font-size:.87rem; border-radius:.75rem;"></div>
+
+          <form id="changePasswordForm" novalidate>
+            <div class="mb-3">
+              <label class="settings-label" for="pw-current">Current Password</label>
+              <input type="password" id="pw-current" class="settings-input"
+                placeholder="Enter current password" autocomplete="current-password" />
+            </div>
+
+            <div class="mb-2">
+              <label class="settings-label" for="pw-new">New Password</label>
+              <input type="password" id="pw-new" class="settings-input"
+                placeholder="At least 8 characters" autocomplete="new-password" />
+              <!-- Strength bar -->
+              <div class="pw-strength-bar mt-2">
+                <div class="pw-strength-fill" id="pw-strength-fill" style="width:0%; background:#e2e8f0;"></div>
+              </div>
+              <div style="font-size:.78rem; font-weight:600; margin-top:.3rem; min-height:1em;"
+                id="pw-strength-label"></div>
+            </div>
+
+            <div class="mb-1">
+              <label class="settings-label" for="pw-confirm">Confirm New Password</label>
+              <input type="password" id="pw-confirm" class="settings-input"
+                placeholder="Repeat new password" autocomplete="new-password" />
+            </div>
+          </form>
+        </div>
+        <div class="modal-footer border-0 px-4 pb-4 pt-2 gap-2">
+          <button type="button" class="btn btn-light rounded-3 px-4 fw-600"
+            data-bs-dismiss="modal" style="font-weight:600;">Cancel</button>
+          <button type="button" class="btn btn-primary rounded-3 px-4 fw-bold"
+            id="pw-submit-btn">Change Password</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════
+       MODAL: Reset Confirmation
+  ═══════════════════════════════════════════════════════ -->
+  <div class="modal fade" id="resetConfirmModal" tabindex="-1"
+    aria-labelledby="resetConfirmModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content rounded-4 border-0 shadow-lg">
+        <div class="modal-header border-0 pb-0 px-4 pt-4">
+          <h5 class="modal-title fw-bold" id="resetConfirmModalLabel">↩ Reset Settings?</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body px-4 py-3">
+          <p class="mb-0" style="color:#475569; font-size:.92rem;">
+            This will reset <strong>all display and notification preferences</strong> back to their defaults.
+            Your account information will not be affected.
+          </p>
+          <div class="alert alert-warning mt-3 py-2 rounded-3" style="font-size:.83rem;">
+            ⚠️ This action cannot be undone.
+          </div>
+        </div>
+        <div class="modal-footer border-0 px-4 pb-4 pt-2 gap-2">
+          <button type="button" class="btn btn-light rounded-3 px-4"
+            data-bs-dismiss="modal" style="font-weight:600;">Cancel</button>
+          <button type="button" class="btn btn-danger rounded-3 px-4 fw-bold"
+            id="reset-confirm-btn">Yes, Reset</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════
+       SCRIPTS
+  ═══════════════════════════════════════════════════════ -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/auth.js"></script>
+    <script src="js/session.js"></script>
+  <script src="js/settings.js"></script>
+  <script>
+    /* ── Guard & bootstrap navbar user info ── */
+    if (!Auth.checkAuth()) {
+      throw new Error('Authentication required. Redirecting…');
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      /* User display name */
+      const user = Auth.getUser() || { name: 'User', email: 'user@example.com' };
+      const name = user.name || user.full_name || user.first_name || user.email || 'User';
+
+      const avatar = document.getElementById('userAvatar');
+      const nameEl = document.getElementById('userNameDisplay');
+      if (avatar) avatar.textContent = name.charAt(0).toUpperCase();
+      if (nameEl)  nameEl.textContent = name;
+
+      /* Logout listeners */
+      document.getElementById('sidebarLogoutButton')?.addEventListener('click', () => Auth.logout());
+      document.getElementById('topbarLogoutButton')?.addEventListener('click', () => Auth.logout());
+
+      /* Init settings module */
+      Settings.init();
+    });
+  </script>
+
+</body>
+</html>
